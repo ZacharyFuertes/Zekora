@@ -1,113 +1,111 @@
-import { ButtonLink } from "@/components/ui/button"
+import {
+  Bot,
+  Box,
+  CalendarClock,
+  Check,
+  Cloud,
+  LockKeyhole,
+  FileText,
+  Folder,
+  HardDrive,
+  KeyRound,
+  NotebookPen,
+  Search,
+  Settings,
+  Upload,
+} from "lucide-react"
+
+const sidebar = [
+  { label: "Dashboard", Icon: Box, active: true },
+  { label: "My Drives", Icon: HardDrive },
+  { label: "Vault", Icon: LockKeyhole },
+  { label: "Passwords", Icon: KeyRound },
+  { label: "Notes", Icon: NotebookPen },
+  { label: "Collections", Icon: Folder },
+  { label: "AI Assistant", Icon: Bot },
+]
+
+function LockIcon(props: React.ComponentProps<"svg">) {
+  return <Cloud {...props} />
+}
 
 export function DashboardPreview() {
   return (
-    <div className="grid lg:grid-cols-2 gap-8 items-center">
-      {/* Left sidebar + dashboard mockup */}
-      <div>
-        {/* Left sidebar with navigation */}
-        <div className="space-y-2">
-          <div className="flex items-center gap-3 py-2 border-b border-[var(--landing-border)] border-t border-[var(--landing-surface-raised)]">
-            <div className="w-8 h-8 rounded-sm bg-[var(--landing-purple)] flex items-center justify-center text-[var(--landing-bg)] text-xs font-bold">Z</div>
-            <span className="text-[var(--landing-text)] font-bold uppercase tracking-wider">Zekora</span>
-          </div>
-          <nav className="space-y-1">
-            <a href="#modules" className="text-[var(--landing-muted)] hover:text-[var(--landing-text)] transition-colors text-sm">
-              Dashboard
-            </a>
-            <a href="#proof" className="text-[var(--landing-muted)] hover:text-[var(--landing-text)] transition-colors text-sm">
-              My Drives
-            </a>
-            <a href="#" className="text-[var(--landing-muted)] hover:text-[var(--landing-text)] transition-colors text-sm">
-              Vault
-            </a>
-            <a href="#" className="text-[var(--landing-muted)] hover:text-[var(--landing-text)] transition-colors text-sm">
-              Passwords
-            </a>
-            <a href="#" className="text-[var(--landing-muted)] hover:text-[var(--landing-text)] transition-colors text-sm">
-              Notes
-            </a>
-            <a href="#ai" className="text-[var(--landing-muted)] hover:text-[var(--landing-text)] transition-colors text-sm">
-              AI Assistant
-            </a>
+    <div className="grid items-center gap-8 lg:grid-cols-[1.35fr_0.8fr]">
+      <div className="landing-dashboard-frame">
+        <div className="landing-dashboard-sidebar">
+          <span className="dz-mono mb-4 text-[0.7rem] font-bold dz-fg">&gt; ZEKORA</span>
+          <nav aria-label="Dashboard preview" className="grid gap-1">
+            {sidebar.map(({ label, Icon, active }) => (
+              <span key={label} className={`flex items-center gap-2 px-2 py-1.5 text-[0.58rem] ${active ? "bg-purple-900/70 text-white" : "text-purple-100/70"}`}>
+                <Icon aria-hidden="true" className="h-3 w-3" />{label}
+              </span>
+            ))}
+            <span className="mt-3 flex items-center gap-2 border-t border-purple-300/20 px-2 pt-3 text-[0.58rem] text-purple-100/70">
+              <Settings aria-hidden="true" className="h-3 w-3" /> Settings
+            </span>
           </nav>
         </div>
-
-        {/* Top bar with search and user */}
-        <div className="mt-6 flex items-center justify-between">
-          <div className="relative">
-            <input
-              type="text"
-              className="w-64 pl-3 pr-6 py-2 rounded-sm bg-[var(--landing-surface)] border border-[var(--landing-border)] text-[var(--landing-muted)] placeholder-[Search...] focus:border-[var(--landing-purple)]"
-              placeholder="Search..."
-            />
-            <span className="absolute right-3 text-[var(--landing-muted)] text-xs">🔍</span>
+        <div className="landing-dashboard-screen">
+          <div className="flex items-center gap-3 border-b border-purple-300/20 pb-2 text-[0.58rem] text-purple-100/70">
+            <Search aria-hidden="true" className="h-3 w-3" /> Search files and vault
+            <span className="ml-auto">? ? ?</span>
           </div>
-          <div className="flex items-center gap-2">
-            <div className="w-8 h-8 rounded-full bg-[var(--landing-purple)]/20 flex items-center justify-center text-[var(--landing-purple)] text-xs font-bold">U</div>
-            <span className="text-[var(--landing-muted)] text-sm">Welcome back</span>
+          <div className="mt-3 flex items-center justify-between">
+            <div>
+              <p className="dz-mono text-[0.6rem] dz-fg-muted">DASHBOARD</p>
+              <p className="mt-1 text-sm font-bold dz-fg-white">Welcome back, Zach.</p>
+            </div>
+            <button type="button" className="flex items-center gap-1 border border-purple-400/50 px-2 py-1 text-[0.58rem] dz-fg-white">
+              <Upload className="h-3 w-3" /> Upload
+            </button>
           </div>
-        </div>
-
-        {/* Storage pool meter */}
-        <div className="mt-6 bg-[var(--landing-surface)] rounded-sm p-4 border border-[var(--landing-border)]">
-          <div className="text-[var(--landing-muted)] text-sm mb-2">Storage pool</div>
-          <div className="h-2 bg-[var(--landing-surface-raised)] rounded-full overflow-hidden">
-            <div
-              className="h-full bg-gradient-to-r from-[var(--landing-purple)] to-[var(--landing-gold)] rounded-full transition-width"
-              style={{ width: "62%" }}
-            />
-            <span className="absolute right-2 text-[0.625rem] text-[var(--landing-muted)]/50">12.4 GB / 20 GB</span>
+          <div className="mt-3 border border-purple-400/50 bg-[#251435] p-3">
+            <div className="flex justify-between text-[0.6rem] dz-fg-white">
+              <span>Storage pool</span><span>18.7 GB / 100 GB</span>
+            </div>
+            <div className="mt-2 h-2 border border-purple-300/60 p-[1px]">
+              <div className="h-full w-[19%] bg-gradient-to-r from-amber-300 to-purple-400" />
+            </div>
           </div>
-        </div>
-
-        {/* Connected drive summary cards */}
-        <div className="mt-4 grid grid-cols-2 gap-2">
-          <div className="bg-[var(--landing-surface-raised)] rounded-sm p-2 text-[0.625rem] text-[var(--landing-muted)]">
-            Drive A (linked)
+          <div className="mt-3 grid grid-cols-2 gap-2">
+            {[
+              { label: "Linked Drives", value: "3 Accounts", Icon: HardDrive },
+              { label: "Total Files", value: "12,420", Icon: FileText },
+              { label: "Collections", value: "8", Icon: Folder },
+              { label: "Last Activity", value: "2 minutes ago", Icon: CalendarClock },
+            ].map(({ label, value, Icon }) => (
+              <div key={label} className="flex items-center gap-2 border border-purple-300/30 bg-[#21142f] p-2">
+                <Icon aria-hidden="true" className="h-4 w-4 shrink-0 dz-fg" />
+                <span className="text-[0.58rem] leading-relaxed dz-fg-muted">{label}<strong className="block dz-fg-white">{value}</strong></span>
+              </div>
+            ))}
           </div>
-          <div className="bg-[var(--landing-surface-raised)] rounded-sm p-2 text-[0.625rem] text-[var(--landing-muted)]">
-            Drive B (linked)
+          <div className="mt-3 flex flex-wrap gap-2">
+            {["Upload file", "New note", "Ask AI"].map((action) => (
+              <span key={action} className="flex items-center gap-1 border border-purple-300/30 px-2 py-1 text-[0.58rem] dz-fg-muted">
+                <Check aria-hidden="true" className="h-3 w-3 dz-fg-cyan" />{action}
+              </span>
+            ))}
           </div>
-        </div>
-
-        {/* Quick action buttons */}
-        <div className="mt-4 grid grid-cols-2 gap-2">
-          <ButtonLink href="#" className="py-2 rounded-sm bg-[var(--landing-purple)]/20 text-[var(--landing-purple)] text-xs font-bold uppercase tracking-wider">
-            Upload File
-          </ButtonLink>
-          <ButtonLink href="#" className="py-2 rounded-sm bg-[var(--landing-purple)]/20 text-[var(--landing-purple)] text-xs font-bold uppercase tracking-wider">
-            New Note
-          </ButtonLink>
-          <ButtonLink href="#" className="py-2 rounded-sm bg-[var(--landing-purple)]/20 text-[var(--landing-purple)] text-xs font-bold uppercase tracking-wider">
-            Ask AI
-          </ButtonLink>
         </div>
       </div>
-
-      {/* Right side: explanatory text */}
-      <div>
-        <h2 className="text-[var(--landing-text)] text-2xl md:text-3xl font-bold uppercase tracking-wider mb-4">
-          Your Storage Command Center
+      <div className="landing-dashboard-copy">
+        <p className="dz-mono text-[0.625rem] uppercase tracking-wider dz-fg-cyan">// Dashboard</p>
+        <h2 className="dz-mono mt-3 text-xl font-bold uppercase leading-snug dz-fg-white sm:text-2xl">
+          Your storage command center.
         </h2>
-        <p className="text-[var(--landing-muted)] text-base leading-relaxed mb-6">
-          A single workspace for connected drives, storage usage, recent files, and the tools that help keep your vault organized.
+        <p className="mt-3 text-sm leading-relaxed dz-fg-muted">
+          A clean, game-inspired interface that brings your drives, vault, passwords, and notes together.
         </p>
-        <ul className="space-y-2 text-[var(--landing-muted)] text-sm">
-          <li className="flex items-start gap-3">
-            <span className="w-2 h-2 rounded-full bg-[var(--landing-cyan)] mt-1 flex-shrink-0" />
-            <span>One place to browse connected drives</span>
-          </li>
-          <li className="flex items-start gap-3">
-            <span className="w-2 h-2 rounded-full bg-[var(--landing-cyan)] mt-1 flex-shrink-0" />
-            <span>Storage pool visibility</span>
-          </li>
-          <li className="flex items-start gap-3">
-            <span className="w-2 h-2 rounded-full bg-[var(--landing-cyan)] mt-1 flex-shrink-0" />
-            <span>Quick access to vault tools</span>
-          </li>
+        <ul className="mt-4 grid gap-2 text-xs dz-fg-white">
+          {["All-in-one file explorer", "Secure, private vault", "AI-powered assistance", "Organized and distraction-free"].map((item) => (
+            <li key={item} className="flex items-center gap-2"><Check aria-hidden="true" className="h-4 w-4 dz-fg-cyan" />{item}</li>
+          ))}
         </ul>
       </div>
     </div>
   )
 }
+
+

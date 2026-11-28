@@ -1,82 +1,48 @@
 import Image from "next/image"
-import { heroCopy } from "@/data/landing"
+import { ArrowRight, LockKeyhole, Play } from "lucide-react"
 import { ButtonLink } from "@/components/ui/button"
-import { ArrowRight, Play } from "lucide-react"
 
 export function Hero() {
   return (
-    <section
+    <div
       aria-labelledby="hero-heading"
-      className="relative min-h-[680px] min-w-full overflow-hidden"
-      style={{
-        backgroundImage: "url('/landing-bg.png')",
-        backgroundSize: "cover",
-        backgroundPosition: "center 55%",
-        backgroundRepeat: "no-repeat",
-      }}
+      className="landing-hero relative flex min-h-[420px] items-center justify-center overflow-hidden bg-cover bg-center px-6 py-10 text-center sm:min-h-[430px]"
     >
-      {/* Absolute background layer */}
-      <div
-        className="absolute inset-0"
-        style={{
-          backgroundImage: "url('/landing-bg.png')",
-          backgroundSize: "cover",
-          backgroundPosition: "center 55%",
-          backgroundRepeat: "no-repeat",
-          filter: "brightness(0.6)",
-        }}
-      />
-      {/* Content layer above the background */}
-      <div
-        className="relative z-10 min-h-full flex flex-col items-center text-center pt-20 pb-12"
-        style={{ minHeight: "680px" }}
-      >
-        {/* Logo brand mark */}
-        <div className="mb-6 flex flex-col items-center gap-2">
-          <Image
-            src="/zekora-logo-figma.svg"
-            alt="Zekora"
-            width={340}
-            height={117}
-            className="block"
-            loading="lazy"
-          />
-          <span className="text-[var(--landing-cyan)] text-xs font-pixel uppercase tracking-wider">THE DIGITAL VAULT</span>
+      <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(10,6,18,0.28),rgba(10,6,18,0.12)_55%,rgba(10,6,18,0.55))]" />
+      <div className="relative z-10 mx-auto flex w-full max-w-2xl flex-col items-center">
+        <div className="mb-3 flex w-40 items-center justify-center gap-2 text-[var(--landing-purple)]">
+          <span className="h-px flex-1 bg-current" />
+          <LockKeyhole aria-hidden="true" className="h-6 w-6" />
+          <span className="h-px flex-1 bg-current" />
         </div>
-
-        <h1
-          id="hero-heading"
-          className="mt-8 text-[clamp(2rem,6vw,4rem)] font-bold uppercase leading-[1.15] tracking-normal text-[var(--landing-text)] text-center"
-        >
-          LINK EVERY GOOGLE DRIVE YOU OWN INTO ONE FILE EXPLORER
+        <p className="dz-mono mb-1 text-xs font-bold uppercase tracking-[0.45em] dz-fg-white">Project</p>
+        <Image
+          src="/zekora-logo-figma.svg"
+          alt="Zekora"
+          width={360}
+          height={132}
+          preload
+          className="mb-1 h-auto w-[min(82vw,360px)] drop-shadow-[0_0_16px_rgba(189,105,255,0.45)]"
+        />
+        <h1 id="hero-heading" className="dz-mono mb-4 text-xs font-bold uppercase tracking-[0.34em] dz-fg-white sm:text-sm">
+          The Digital Vault
         </h1>
-
-        <p className="dz-mono mt-3 text-[clamp(0.875rem,3vw,1rem)] uppercase tracking-[0.1em] text-[var(--landing-muted)] sm:text-[1rem] text-center">
-          {heroCopy.subtitle}
+        <p className="max-w-[64ch] text-sm leading-relaxed dz-fg-white sm:text-base">
+          Link every Google Drive you own into one file explorer.
         </p>
-
-        <p className="mt-4 max-w-sm mx-auto text-[0.875rem] leading-relaxed text-[var(--landing-muted)] text-center">
-          Passwords, notes, hidden files, and an AI assistant stay behind the same login, and every action leaves an audit trail.
+        <p className="mt-2 max-w-[42ch] text-xs leading-relaxed dz-fg-muted sm:text-sm">
+          Passwords, notes, hidden files, and an AI assistant - all secured in one place.
         </p>
-
-        <div className="mt-8 flex flex-col sm:flex-row gap-2 items-center justify-center">
-          <ButtonLink
-            href="/login"
-            className="flex items-center gap-2 rounded-sm border-2 border-[var(--landing-gold)] bg-[var(--landing-gold)] text-[var(--landing-bg)] text-sm font-bold uppercase tracking-wider hover:bg-[var(--landing-purple-hover)] hover:text-[var(--landing-text)] transition-colors px-6 py-3"
-          >
-            <span className="hidden sm:inline">ENTER THE VAULT</span>
-            <ArrowRight className="w-4 h-4" />
+        <div className="mt-5 flex flex-col items-center gap-3 sm:flex-row">
+          <ButtonLink href="/login" className="landing-gold-button">
+            Enter the vault <ArrowRight aria-hidden="true" className="h-4 w-4" />
           </ButtonLink>
-          <ButtonLink
-            href="#features"
-            variant="ghost"
-            className="flex items-center gap-2 rounded-sm border-2 border-[var(--landing-gold)] py-3 px-6 text-sm font-medium text-[var(--landing-muted)] hover:bg-[var(--landing-purple)] hover:text-[var(--landing-text)] transition-colors"
-          >
-            <span className="hidden sm:inline">VIEW DEMO</span>
-            <Play className="w-4 h-4" />
+          <ButtonLink href="#dashboard" variant="ghost" className="landing-demo-button">
+            <Play aria-hidden="true" className="h-3.5 w-3.5 fill-current" /> View demo
           </ButtonLink>
         </div>
       </div>
-    </section>
+    </div>
   )
 }
+

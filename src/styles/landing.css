@@ -668,3 +668,281 @@
     transition: none;
   }
 }
+
+
+/* Dungeon vault landing page composition */
+.zekora-landing {
+  --landing-bg: #0b0714;
+  --landing-bg-deep: #090611;
+  --landing-surface: #1a1027;
+  --landing-border: rgba(193, 116, 255, 0.72);
+  --landing-purple: #bd69ff;
+  --landing-purple-hover: #d59aff;
+  --landing-gold: #e2ad52;
+  --landing-cyan: #00e5e5;
+  --landing-text: #f6efff;
+  --landing-muted: #cbb7df;
+  background: var(--landing-bg);
+  color: var(--landing-text);
+}
+
+.landing-showcase {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse at 50% 30%, rgba(101, 35, 142, 0.18), transparent 55%),
+    #0b0714;
+}
+
+.landing-showcase::before {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  content: "";
+  opacity: 0.78;
+  pointer-events: none;
+  background: url("/2nd-bg-below.png") center top / 100% auto no-repeat;
+}
+
+.landing-content {
+  width: min(100% - 3rem, 1120px);
+  margin-inline: auto;
+}
+
+.landing-stats-wrap {
+  position: relative;
+  z-index: 2;
+  width: min(100% - 3rem, 1120px);
+  margin: -24px auto 0;
+  padding: 0;
+  border: 2px solid var(--landing-gold);
+  background: linear-gradient(110deg, rgba(29, 15, 43, 0.97), rgba(20, 12, 34, 0.97));
+  box-shadow: 0 0 26px rgba(189, 105, 255, 0.2), inset 0 0 24px rgba(189, 105, 255, 0.08);
+}
+
+.landing-stats-wrap > section {
+  width: 100%;
+  max-width: none;
+  padding: 0 1.25rem;
+}
+
+.landing-stats-wrap > section > div {
+  border: 0;
+}
+
+.landing-stats-wrap [class*="dz-reveal"] {
+  min-height: 112px;
+  gap: 0.35rem;
+  justify-content: center;
+  padding: 1rem 1.5rem;
+  border-top: 0;
+}
+
+.landing-section {
+  position: relative;
+  padding: clamp(3.5rem, 7vw, 6rem) 0;
+  scroll-margin-top: 5rem;
+}
+
+.landing-modules .landing-content {
+  max-width: 920px;
+}
+
+.landing-modules [id="modules-heading"] {
+  max-width: 22ch;
+  margin-inline: auto;
+  text-align: center;
+  font-size: clamp(1.5rem, 3.3vw, 2rem);
+  line-height: 1.35;
+}
+
+.landing-modules .landing-content > div:first-child {
+  align-items: center;
+  margin: 0 auto 1.25rem;
+  text-align: center;
+}
+
+.landing-modules .landing-content > div:first-child > p:last-child {
+  max-width: 68ch;
+}
+
+.landing-modules .landing-content > div:last-child > div {
+  min-height: 116px;
+  border-width: 1px;
+  background: linear-gradient(120deg, rgba(31, 18, 45, 0.96), rgba(17, 12, 28, 0.96));
+  box-shadow: inset 0 0 22px rgba(168, 85, 247, 0.08);
+}
+
+.landing-dashboard {
+  padding-top: 1.5rem;
+  padding-bottom: clamp(4rem, 7vw, 6rem);
+  background: linear-gradient(180deg, transparent, rgba(26, 12, 39, 0.42));
+}
+
+.landing-dashboard .landing-content > div {
+  gap: clamp(2rem, 5vw, 4rem);
+}
+
+.landing-dashboard .landing-content > div > div:first-child {
+  min-height: 330px;
+  border: 2px solid var(--landing-gold);
+  background: #170e23;
+  box-shadow: 0 0 28px rgba(189, 105, 255, 0.18);
+}
+
+.landing-dashboard .landing-content > div > div:first-child > div:first-child {
+  display: none;
+}
+
+.landing-dashboard .landing-content > div > div:first-child > div:nth-child(2) {
+  padding-left: 5rem;
+  border: 0;
+  background: linear-gradient(145deg, rgba(43, 24, 61, 0.98), rgba(18, 12, 29, 0.98));
+}
+
+.landing-dashboard .landing-content > div > div:first-child nav a {
+  display: block;
+  padding: 0.38rem 0.25rem;
+  font-size: 0.48rem;
+  line-height: 1.5;
+  white-space: nowrap;
+}
+
+#cta {
+  position: relative;
+  padding: 2.5rem 0 3rem;
+  background: linear-gradient(180deg, rgba(11, 7, 20, 0.06), rgba(11, 7, 20, 0.12));
+}
+
+#cta > div {
+  width: min(100% - 3rem, 720px);
+  padding: 0;
+}
+
+#cta > div > div {
+  border: 4px solid var(--landing-gold);
+  border-radius: 0;
+  background: linear-gradient(140deg, rgba(44, 24, 61, 0.98), rgba(24, 14, 38, 0.98));
+  box-shadow: 0 0 0 2px rgba(20, 9, 30, 0.9), 0 0 30px rgba(189, 105, 255, 0.2);
+}
+
+#cta > div > div > div {
+  text-align: center;
+}
+
+#cta h2 {
+  font-size: clamp(1.3rem, 3vw, 1.8rem);
+}
+
+#cta > div > div > div > div {
+  align-items: center;
+}
+
+@media (max-width: 767px) {
+  .landing-content,
+  .landing-stats-wrap {
+    width: min(100% - 2rem, 1120px);
+  }
+
+  .landing-stats-wrap {
+    margin-top: -16px;
+  }
+
+  .landing-stats-wrap [class*="dz-reveal"] {
+    min-height: 94px;
+    padding: 0.9rem 0.25rem;
+    border-top: 1px solid rgba(193, 116, 255, 0.2);
+  }
+
+  .landing-stats-wrap [class*="dz-reveal"]:first-child {
+    border-top: 0;
+  }
+
+  .landing-dashboard .landing-content > div > div:first-child > div:nth-child(2) {
+    padding-left: 4.5rem;
+  }
+
+  #cta > div {
+    width: min(100% - 2rem, 720px);
+  }
+}
+
+
+
+.landing-hero { background-position: center 48%; }
+.landing-gold-button,
+.landing-demo-button,
+.landing-nav-access {
+  display: inline-flex;
+  min-height: 2.55rem;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  border: 2px solid var(--landing-gold);
+  padding: 0.55rem 1.3rem;
+  font-family: var(--font-pixel), monospace;
+  font-size: 0.62rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  transition: background-color 160ms ease, color 160ms ease, border-color 160ms ease;
+}
+.landing-gold-button { background: linear-gradient(100deg, #9b36dc, #7926bb); color: white; box-shadow: 0 3px 0 #61307f; }
+.landing-gold-button:hover { background: #bd69ff; color: #fff; }
+.landing-demo-button { border-color: var(--landing-cyan); background: rgba(9, 6, 17, 0.75); color: var(--landing-cyan); }
+.landing-demo-button:hover { background: rgba(0, 229, 229, 0.12); color: white; }
+.landing-nav-access { min-height: 1.9rem; padding: 0.35rem 1.1rem; border-color: var(--landing-cyan); color: var(--landing-cyan); }
+.landing-nav-access:hover { background: rgba(0, 229, 229, 0.12); color: white; }
+.landing-stats-wrap .landing-stat-card + .landing-stat-card { border-top: 1px solid rgba(193, 116, 255, 0.23); }
+.landing-module-card { background: linear-gradient(110deg, rgba(35, 19, 51, 0.94), rgba(20, 13, 31, 0.96)); }
+.landing-dashboard-frame { position: relative; display: grid; min-height: 330px; grid-template-columns: 112px minmax(0, 1fr); overflow: hidden; border: 2px solid var(--landing-gold); background: #180e24; box-shadow: 0 0 28px rgba(189, 105, 255, 0.2); }
+.landing-dashboard-sidebar { padding: 1rem 0.65rem; border-right: 1px solid rgba(193, 116, 255, 0.34); background: linear-gradient(180deg, #2b183b, #160e22); }
+.landing-dashboard-screen { min-width: 0; padding: 1rem; background: linear-gradient(145deg, #241432, #120c1d); }
+.landing-dashboard-copy { max-width: 38rem; }
+.zekora-landing { font-family: var(--font-pixel), "Press Start 2P", monospace; line-height: 1.75; }
+
+@media (min-width: 768px) {
+  .landing-stats-wrap .landing-stat-card + .landing-stat-card { border-top: 0; border-left: 1px solid rgba(193, 116, 255, 0.23); }
+}
+@media (max-width: 639px) {
+  .landing-dashboard-frame { grid-template-columns: 82px minmax(0, 1fr); min-height: 300px; }
+  .landing-dashboard-sidebar { padding: 0.85rem 0.4rem; }
+  .landing-dashboard-screen { padding: 0.7rem; }
+  .landing-dashboard-screen > div:nth-of-type(3) > div { padding: 0.4rem; }
+  .landing-module-card { min-height: auto; }
+}
+
+
+/* Keep the detailed mockup sidebar visible after the frame styling is applied. */
+.landing-dashboard .landing-content > div > .landing-dashboard-frame > .landing-dashboard-sidebar > span:first-child { display: block; }
+.landing-dashboard .landing-content > div > .landing-dashboard-frame > .landing-dashboard-sidebar > nav { padding-left: 0; border: 0; background: transparent; }
+
+
+
+/* Fine-tune typography and sizing to match the reference at desktop widths. */
+.zekora-landing { font-family: var(--font-geist-mono), monospace; line-height: 1.65; }
+.landing-content { width: min(86vw, 1120px); }
+.landing-stats-wrap { width: min(86vw, 1120px); }
+.landing-modules .landing-content { max-width: 1040px; }
+.landing-dashboard .landing-content > div > div:first-child > div:first-child { display: block; }
+.landing-dashboard .landing-content > div > div:first-child > div:nth-child(2) { padding: 1rem; border: 0; background: linear-gradient(145deg, rgba(43, 24, 61, 0.98), rgba(18, 12, 29, 0.98)); }
+.landing-module-card h3 { font-size: 0.7rem; }
+.landing-module-card p { font-size: 0.72rem; line-height: 1.65; }
+.landing-stat-card > div > p:last-child { font-size: 0.68rem; }
+.landing-dashboard-screen { font-family: var(--font-geist-mono), monospace; }
+@media (max-width: 767px) {
+  .landing-content, .landing-stats-wrap { width: min(100% - 2rem, 1120px); }
+}
+
+/* Reference proportions for the feature cards and product preview. */
+.landing-content { width: min(82vw, 1120px); }
+.landing-module-card { min-height: 108px; border-color: rgba(189, 105, 255, 0.85); box-shadow: inset 0 0 18px rgba(168, 85, 247, 0.07), 0 4px 0 rgba(8, 4, 14, 0.5); }
+.landing-module-card h3 { line-height: 1.5; }
+.landing-module-card p { max-width: 50ch; }
+.landing-dashboard-frame { grid-template-columns: 112px minmax(0, 1fr); }
+.landing-dashboard-screen { font-size: 0.68rem; line-height: 1.55; }
+.landing-dashboard-sidebar { font-family: var(--font-geist-mono), monospace; }
+@media (max-width: 767px) {
+  .landing-content { width: min(100% - 2rem, 1120px); }
+}

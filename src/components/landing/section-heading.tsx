@@ -19,7 +19,7 @@ export function SectionHeading({
       </p>
       <h2
         id={headingId}
-        className="text-[clamp(1.25rem,2.8vw,2rem)] font-bold uppercase leading-[1.4] tracking-normal dz-fg-white"
+        className="text-[clamp(1.25rem,2.8vw,2rem)] dz-mono font-bold uppercase leading-[1.4] tracking-normal dz-fg-white"
       >
         {title}
       </h2>
