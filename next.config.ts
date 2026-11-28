@@ -17,6 +17,9 @@ const nextConfig: NextConfig = {
       },
     ],
   },
+  allowedDevOrigins: [
+    "julian-visual-customs-unlike.trycloudflare.com",
+  ],
 }
 
 export default nextConfig

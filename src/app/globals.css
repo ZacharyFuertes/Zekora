@@ -295,3 +295,74 @@ body {
 .retro {
   font-family: var(--font-pixel), monospace;
 }
+
+/* ── Zekora Landing Page token scope ── */
+.zekora-landing {
+  --landing-bg: #0B0814;
+  --landing-bg-deep: #070610;
+  --landing-surface: #1A1027;
+  --landing-surface-raised: #241632;
+  --landing-border: #57386F;
+  --landing-purple: #A855F7;
+  --landing-purple-hover: #C084FC;
+  --landing-gold: #D6B66F;
+  --landing-cyan: #00E5E5;
+  --landing-text: #F3EDF8;
+  --landing-muted: #B7A5C8;
+  --landing-danger: #F87171;
+  color: var(--landing-text);
+  background: var(--landing-bg);
+}
+
+/* ── prefers-reduced-motion: reduce animation ── */
+@media (prefers-reduced-motion: reduce) {
+  .pixel-background *,
+  .pixel-background svg *,
+  .pixel-background rect {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+/* ── Pixel game background animation keys ── */
+@keyframes pixel-shift {
+  0% {
+    transform: translate(0, 0);
+  }
+  100% {
+    transform: translate(-1px, -1px);
+  }
+}
+
+@keyframes pixel-twinkle {
+  0%, 100% {
+    opacity: 0.4;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+@keyframes planet-twinkle {
+  0%, 100% {
+    opacity: 0.15;
+  }
+  50% {
+    opacity: 0.3;
+  }
+}
+
+@keyframes pixel-float {
+  0%, 100% {
+    transform: translate(0, 0);
+  }
+  33% {
+    transform: translate(1px, 1px);
+  }
+  66% {
+    transform: translate(-1px, -1px);
+  }
+  100% {
+    transform: translate(0, 0);
+  }
+}

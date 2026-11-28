@@ -1,10 +1,12 @@
 "use client"
 
 import Link from "next/link"
+import Image from "next/image"
 import { useEffect, useState } from "react"
 import { Menu, X } from "lucide-react"
 import { navLinks } from "@/data/landing"
 import { cn } from "@/lib/utils"
+import { heroCopy } from "@/data/landing"
 
 export function Navbar() {
   const [open, setOpen] = useState(false)
@@ -36,7 +38,14 @@ export function Navbar() {
           className="dz-mono dz-terminal-cursor flex items-center gap-1 text-[0.75rem] font-bold uppercase tracking-[0.05em] dz-fg-white"
         >
           <span className="dz-fg-cyan">&gt;</span>
-          <span>Zekora</span>
+          <Image
+            src="/zekora-logo-figma.svg"
+            alt="Zekora"
+            width={230}
+            height={84}
+            className="inline-block"
+            loading="lazy"
+          />
         </Link>
 
         <nav aria-label="Primary" className="hidden items-center gap-8 md:flex">
