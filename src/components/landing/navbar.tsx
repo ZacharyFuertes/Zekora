@@ -1,7 +1,6 @@
 "use client"
 
 import Link from "next/link"
-import Image from "next/image"
 import { useEffect, useState } from "react"
 import { Menu, X } from "lucide-react"
 import { cn } from "@/lib/utils"
@@ -29,11 +28,8 @@ export function Navbar() {
   }, [open])
 
   return (
-    <header className="landing-nav sticky top-0 z-[100] border-b border-[var(--landing-border)] bg-[rgba(10,6,18,0.92)] backdrop-blur-md">
-      <div className="mx-auto flex h-12 w-full max-w-[1120px] items-center justify-between px-5">
-        <Link href="/" onClick={() => setOpen(false)} aria-label="Zekora home">
-          <Image src="/zekora-logo-figma.svg" alt="Zekora" width={120} height={44} preload className="h-auto w-[104px]" />
-        </Link>
+    <header className="landing-nav sticky top-0 z-[100] border-b border-[var(--landing-border)] bg-[rgba(10,6,18,0.72)] backdrop-blur-md">
+      <div className="mx-auto flex h-12 w-full max-w-[1120px] items-center justify-end px-5">
         <nav aria-label="Primary" className="hidden items-center gap-7 md:flex">
           {links.map((link) => (
             <a key={link.href} href={link.href} className="dz-mono text-[0.625rem] font-bold uppercase tracking-wide dz-fg-white transition-colors hover:text-[var(--landing-cyan)]">

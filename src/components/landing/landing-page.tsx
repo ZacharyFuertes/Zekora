@@ -4,52 +4,68 @@ import { CoreModules } from "@/components/landing/core-modules"
 import { DashboardPreview } from "@/components/landing/dashboard-preview"
 import { FinalCTA } from "@/components/landing/final-cta"
 import { Footer } from "@/components/landing/footer"
+import { Reveal } from "@/components/landing/reveal"
 import { SectionHeading } from "@/components/landing/section-heading"
-import { Stats } from "@/components/landing/stats"
 import { sectionCopy } from "@/data/landing"
 
 export function LandingPage() {
   return (
     <div className="zekora-landing min-h-screen overflow-hidden">
       <Navbar />
-      <main className="landing-showcase">
-        <section id="hero" aria-labelledby="hero-heading">
-          <Hero />
-        </section>
+      <main className="landing-sections">
+        <Reveal className="landing-section-transition">
+          <section
+            id="hero"
+            aria-labelledby="hero-heading"
+            className="landing-background-section landing-background-top"
+          >
+            <Hero />
+          </section>
+        </Reveal>
 
-        <div className="landing-stats-wrap">
-          <Stats />
-        </div>
+        <Reveal className="landing-section-transition">
+          <section
+            aria-label="Vault features"
+            className="landing-background-section landing-background-middle"
+          >
+            <section
+              id="features"
+              aria-labelledby="modules-heading"
+              className="landing-section landing-modules"
+            >
+              <div className="landing-content">
+                <SectionHeading
+                  headingId="modules-heading"
+                  eyebrow="CORE MODULES"
+                  title={sectionCopy.features.title}
+                  description={sectionCopy.features.description}
+                />
+                <CoreModules />
+              </div>
+            </section>
 
-        <section
-          id="features"
-          aria-labelledby="modules-heading"
-          className="landing-section landing-modules"
-        >
-          <div className="landing-content">
-            <SectionHeading
-              headingId="modules-heading"
-              eyebrow="CORE MODULES"
-              title={sectionCopy.features.title}
-              description={sectionCopy.features.description}
-            />
-            <CoreModules />
-          </div>
-        </section>
+            <section
+              id="dashboard"
+              aria-label="Dashboard preview"
+              className="landing-section landing-dashboard"
+            >
+              <div className="landing-content">
+                <DashboardPreview />
+              </div>
+            </section>
+          </section>
+        </Reveal>
 
-        <section
-          id="dashboard"
-          aria-label="Dashboard preview"
-          className="landing-section landing-dashboard"
-        >
-          <div className="landing-content">
-            <DashboardPreview />
-          </div>
-        </section>
-
-        <FinalCTA />
+        <Reveal className="landing-section-transition">
+          <section
+            aria-label="Enter the vault"
+            className="landing-background-section landing-background-bottom"
+          >
+            <FinalCTA />
+            <Footer />
+          </section>
+        </Reveal>
       </main>
-      <Footer />
     </div>
   )
 }

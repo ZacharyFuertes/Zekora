@@ -15,30 +15,21 @@ export function Hero() {
           <LockKeyhole aria-hidden="true" className="h-6 w-6" />
           <span className="h-px flex-1 bg-current" />
         </div>
-        <p className="dz-mono mb-1 text-xs font-bold uppercase tracking-[0.45em] dz-fg-white">Project</p>
+        <p className="dz-mono landing-hero-eyebrow mb-1 font-bold uppercase tracking-[0.45em] dz-fg-white">Project</p>
         <Image
           src="/zekora-logo-figma.svg"
           alt="Zekora"
-          width={360}
-          height={132}
+          width={560}
+          height={206}
           preload
-          className="mb-1 h-auto w-[min(82vw,360px)] drop-shadow-[0_0_16px_rgba(189,105,255,0.45)]"
+          className="mb-1 h-auto w-[min(40vw,560px)] drop-shadow-[0_0_16px_rgba(189,105,255,0.45)]"
         />
-        <h1 id="hero-heading" className="dz-mono mb-4 text-xs font-bold uppercase tracking-[0.34em] dz-fg-white sm:text-sm">
+        <h1 id="hero-heading" className="dz-mono landing-hero-subtitle mb-4 font-bold uppercase tracking-[0.34em] dz-fg-white">
           The Digital Vault
         </h1>
-        <p className="max-w-[64ch] text-sm leading-relaxed dz-fg-white sm:text-base">
-          Link every Google Drive you own into one file explorer.
-        </p>
-        <p className="mt-2 max-w-[42ch] text-xs leading-relaxed dz-fg-muted sm:text-sm">
-          Passwords, notes, hidden files, and an AI assistant - all secured in one place.
-        </p>
         <div className="mt-5 flex flex-col items-center gap-3 sm:flex-row">
           <ButtonLink href="/login" className="landing-gold-button">
-            Enter the vault <ArrowRight aria-hidden="true" className="h-4 w-4" />
-          </ButtonLink>
-          <ButtonLink href="#dashboard" variant="ghost" className="landing-demo-button">
-            <Play aria-hidden="true" className="h-3.5 w-3.5 fill-current" /> View demo
+            Enter the vault 
           </ButtonLink>
         </div>
       </div>

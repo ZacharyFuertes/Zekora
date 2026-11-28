@@ -686,25 +686,6 @@
   color: var(--landing-text);
 }
 
-.landing-showcase {
-  position: relative;
-  isolation: isolate;
-  overflow: hidden;
-  background:
-    radial-gradient(ellipse at 50% 30%, rgba(101, 35, 142, 0.18), transparent 55%),
-    #0b0714;
-}
-
-.landing-showcase::before {
-  position: absolute;
-  z-index: -1;
-  inset: 0;
-  content: "";
-  opacity: 0.78;
-  pointer-events: none;
-  background: url("/2nd-bg-below.png") center top / 100% auto no-repeat;
-}
-
 .landing-content {
   width: min(100% - 3rem, 1120px);
   margin-inline: auto;
@@ -945,4 +926,305 @@
 .landing-dashboard-sidebar { font-family: var(--font-geist-mono), monospace; }
 @media (max-width: 767px) {
   .landing-content { width: min(100% - 2rem, 1120px); }
+}
+
+
+/* Three-piece dungeon backdrop: entrance, central wall, and CTA room. */
+.landing-sections { position: relative; }
+.landing-background-section {
+  position: relative;
+  isolation: isolate;
+  background-color: #0b0714;
+  background-position: center center;
+  background-repeat: no-repeat;
+  background-size: 100% 100%;
+}
+.landing-background-top {
+  background-image: linear-gradient(rgba(8, 5, 16, 0.08), rgba(8, 5, 16, 0.12)), url("/zekora-bg-01-top-entrance.png");
+}
+.landing-background-middle {
+  background-image: linear-gradient(rgba(8, 5, 16, 0.10), rgba(8, 5, 16, 0.14)), url("/zekora-bg-02-middle-wall.png");
+}
+.landing-background-bottom {
+  background-image: linear-gradient(rgba(8, 5, 16, 0.08), rgba(8, 5, 16, 0.16)), url("/zekora-bg-03-bottom-cta.png");
+}
+.landing-background-bottom > footer { background: transparent; }
+
+
+/* Preserve the entrance artwork's native 2:1 proportions instead of stretching it. */
+.landing-background-top {
+  min-height: 50vw;
+  background-position: center top;
+  background-size: cover;
+}
+.landing-background-top#hero > .landing-hero {
+  min-height: clamp(430px, 40vw, 760px);
+}
+@media (max-width: 767px) {
+  .landing-background-top { min-height: 0; background-size: 100% auto; }
+  .landing-background-top#hero > .landing-hero { min-height: 420px; }
+}
+
+
+/* The entrance artwork only backs the hero; stats begin on the middle wall. */
+.landing-background-top { min-height: 0; background-size: cover; background-position: center center; }
+.landing-background-top#hero > .landing-hero { min-height: clamp(430px, 42.4vw, 820px); }
+@media (max-width: 767px) {
+  .landing-background-top#hero > .landing-hero { min-height: 420px; }
+}
+
+/* Give the entrance its full native-height presentation on desktop. */
+@media (min-width: 768px) {
+  .landing-background-top { min-height: 50vw; background-size: cover; background-position: center center; }
+  .landing-background-top#hero > .landing-hero { min-height: clamp(520px, 50vw, 960px); }
+}
+@media (max-width: 767px) {
+  .landing-background-top#hero > .landing-hero { min-height: 420px; }
+}
+
+/* Readable footer over the bright floor artwork. */
+.landing-background-bottom > footer.landing-footer {
+  position: relative;
+  z-index: 1;
+  background: linear-gradient(180deg, rgba(9, 6, 17, 0.72), rgba(9, 6, 17, 0.88));
+  backdrop-filter: blur(2px);
+}
+.landing-footer-inner {
+  display: flex;
+  width: min(86vw, 1280px);
+  min-height: 150px;
+  margin-inline: auto;
+  align-items: center;
+  justify-content: space-between;
+  gap: 3rem;
+  padding: 2rem 0;
+}
+.landing-footer-brand { max-width: 36rem; }
+.landing-footer-tagline {
+  margin-top: 0.75rem;
+  color: var(--landing-muted);
+  font-family: var(--font-geist-mono), monospace;
+  font-size: 0.8rem;
+  line-height: 1.7;
+}
+.landing-footer-copyright {
+  margin-top: 1rem;
+  color: rgba(203, 183, 223, 0.78);
+  font-family: var(--font-geist-mono), monospace;
+  font-size: 0.7rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+.landing-footer-nav {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 1.5rem;
+}
+.landing-footer-link {
+  color: var(--landing-text);
+  font-family: var(--font-geist-mono), monospace;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+}
+.landing-footer-access {
+  border: 1px solid var(--landing-cyan);
+  padding: 0.55rem 0.85rem;
+  color: var(--landing-cyan);
+}
+@media (max-width: 767px) {
+  .landing-footer-inner { width: min(100% - 2rem, 1280px); min-height: 0; align-items: flex-start; flex-direction: column; gap: 1.5rem; padding: 1.75rem 0; }
+  .landing-footer-nav { justify-content: flex-start; gap: 1rem 1.25rem; }
+  .landing-footer-tagline { font-size: 0.75rem; }
+}
+
+/* Extend the entrance image behind the top navigation and enlarge hero branding. */
+.landing-background-top { margin-top: -48px; padding-top: 48px; background-position: center top; }
+.landing-nav { background-color: rgba(10, 6, 18, 0.72); }
+@media (max-width: 767px) {
+  .landing-background-top { background-size: auto 100%; }
+}
+/* Responsive hero typography and wordmarks sized to the visual reference. */
+.landing-hero > div:nth-child(2) { max-width: min(92vw, 80rem); }
+.landing-hero-eyebrow { font-size: clamp(0.65rem, 0.8vw, 0.95rem); }
+.landing-hero-subtitle { font-size: clamp(0.7rem, 0.95vw, 1.1rem); }
+.landing-hero-primary-copy { max-width: 78ch; font-size: clamp(0.8rem, 1.15vw, 1.35rem); }
+.landing-hero-secondary-copy { max-width: 52ch; font-size: clamp(0.7rem, 0.95vw, 1.1rem); }
+.landing-gold-button, .landing-demo-button { min-height: clamp(2.25rem, 3vw, 3.2rem); padding-inline: clamp(0.9rem, 1.5vw, 1.7rem); font-size: clamp(0.6rem, 0.8vw, 1rem); }
+@media (max-width: 767px) {
+  .landing-hero > div:nth-child(2) { max-width: 94vw; }
+  .landing-hero-primary-copy { font-size: 0.75rem; }
+  .landing-hero-secondary-copy { font-size: 0.68rem; }
+  .landing-gold-button, .landing-demo-button { min-height: 2.1rem; padding-inline: 0.8rem; font-size: 0.55rem; }
+}
+
+/* Use the complete composite dungeon artwork as one continuous mobile backdrop. */
+@media (max-width: 767px) {
+  .landing-sections {
+    position: relative;
+    isolation: isolate;
+    background-color: #0b0714;
+  }
+  .landing-sections::before {
+    position: absolute;
+    z-index: -1;
+    inset: 0;
+    content: "";
+    pointer-events: none;
+    background: url("/2nd-bg-below.png") center top / auto 100% no-repeat;
+  }
+  .landing-background-section {
+    background-color: transparent;
+    background-image: none;
+  }
+}
+@media (max-width: 767px) { .landing-sections::before { top: -48px; } }
+
+/* Center the dungeon artwork with matching side gutters. */
+.landing-background-section {
+  background-position: center center;
+  background-size: calc(100% - 20px) 100%;
+}
+.landing-background-top { background-size: calc(100% - 20px) 100%; }
+@media (max-width: 767px) {
+  .landing-sections::before {
+    left: 10px;
+    right: 10px;
+    background-size: 100% 100%;
+  }
+}
+
+
+/* Keep every landing-page text element in the pixel display face. */
+.zekora-landing { font-family: var(--font-pixel), "Press Start 2P", monospace; }
+.zekora-landing .landing-dashboard-screen,
+.zekora-landing .landing-dashboard-sidebar,
+.zekora-landing .landing-footer-tagline,
+.zekora-landing .landing-footer-copyright,
+.zekora-landing .landing-footer-link {
+  font-family: var(--font-pixel), "Press Start 2P", monospace;
+}
+
+
+/* Fade and lift each background section into place as it enters view. */
+.landing-section-transition.dz-reveal {
+  transform: translateY(24px);
+  transition: opacity 760ms ease, transform 760ms cubic-bezier(0.2, 0.7, 0.2, 1);
+  will-change: opacity, transform;
+}
+.landing-section-transition.dz-reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+@media (prefers-reduced-motion: reduce) {
+  .landing-section-transition.dz-reveal,
+  .landing-section-transition.dz-reveal.is-visible {
+    opacity: 1;
+    transform: none;
+    transition: none;
+    will-change: auto;
+  }
+}
+
+.landing-nav-brand { position: absolute; left: 50%; transform: translateX(-50%); }
+
+/* Mobile layout: preserve background proportions and keep the product mock readable. */
+@media (max-width: 767px) {
+  .landing-sections::before { background-size: auto 100%; }
+
+  .landing-modules [id="modules-heading"] {
+    max-width: 28ch;
+    font-size: 0.85rem;
+    line-height: 1.5;
+  }
+  .landing-modules .landing-content > div:first-child > p:last-child {
+    font-size: 0.62rem;
+    line-height: 1.65;
+  }
+  .landing-module-card { gap: 0.65rem; padding: 0.75rem; }
+  .landing-module-card h3 { font-size: 0.58rem; line-height: 1.5; }
+  .landing-module-card p { font-size: 0.56rem; line-height: 1.55; }
+
+  .landing-dashboard-frame {
+    grid-template-columns: minmax(0, 1fr);
+    min-height: 0;
+  }
+  .landing-dashboard .landing-content > div > div:first-child > div:first-child {
+    display: none;
+  }
+  .landing-dashboard-screen { padding: 0.75rem; }
+  .landing-dashboard-copy h2 { font-size: 0.85rem; line-height: 1.5; }
+  .landing-dashboard-copy > p:not(:first-child) { font-size: 0.62rem; line-height: 1.65; }
+  .landing-dashboard-copy li { font-size: 0.6rem; line-height: 1.6; }
+}
+
+/* Mobile polish: retain the composite artwork's aspect ratio and give content room. */
+@media (max-width: 767px) {
+  .landing-sections::before {
+    left: 10px;
+    right: 10px;
+    background-position: center top;
+    background-size: auto 100%;
+    background-repeat: no-repeat;
+  }
+
+  .landing-content { width: calc(100% - 2rem); }
+  .landing-modules [id="modules-heading"] {
+    width: 100%;
+    max-width: 24ch;
+    margin-inline: auto;
+    font-size: clamp(0.72rem, 3.2vw, 0.9rem);
+    line-height: 1.55;
+    text-wrap: balance;
+  }
+  .landing-modules .landing-content > div:first-child > p:last-child {
+    max-width: 38ch;
+    margin-inline: auto;
+    font-size: clamp(0.55rem, 2.5vw, 0.68rem);
+    line-height: 1.7;
+  }
+  .landing-module-card {
+    min-width: 0;
+    gap: 0.65rem;
+    padding: 0.75rem;
+  }
+  .landing-module-card h3 {
+    font-size: clamp(0.52rem, 2.4vw, 0.62rem);
+    line-height: 1.55;
+  }
+  .landing-module-card p {
+    font-size: clamp(0.5rem, 2.2vw, 0.58rem);
+    line-height: 1.65;
+    overflow-wrap: anywhere;
+  }
+
+  .landing-dashboard-frame {
+    display: block;
+    width: 100%;
+    min-height: 0;
+  }
+  .landing-dashboard .landing-content > div > div:first-child > div:first-child {
+    display: none;
+  }
+  .landing-dashboard-screen { padding: 0.7rem; }
+  .landing-dashboard-screen > div:nth-of-type(2) > div:first-child > p:last-child {
+    font-size: 0.62rem;
+    line-height: 1.6;
+  }
+  .landing-dashboard-copy h2 {
+    font-size: clamp(0.72rem, 3.2vw, 0.9rem);
+    line-height: 1.55;
+    text-wrap: balance;
+  }
+  .landing-dashboard-copy > p:not(:first-child) {
+    font-size: clamp(0.55rem, 2.5vw, 0.68rem);
+    line-height: 1.7;
+  }
+  .landing-dashboard-copy li {
+    align-items: flex-start;
+    font-size: clamp(0.52rem, 2.35vw, 0.62rem);
+    line-height: 1.7;
+  }
 }
