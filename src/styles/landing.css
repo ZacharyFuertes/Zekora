@@ -871,14 +871,23 @@
 }
 .landing-gold-button { background: linear-gradient(100deg, #9b36dc, #7926bb); color: white; box-shadow: 0 3px 0 #61307f; }
 .landing-gold-button:hover { background: #bd69ff; color: #fff; }
-.landing-hero .landing-gold-button {
+.landing-hero .landing-gold-button { padding: 0.85rem 2rem; }
+
+.dz-btn,
+.landing-gold-button,
+.landing-demo-button,
+.landing-nav-access {
   --pixel-notch: 4px;
+  --pixel-frame: var(--landing-gold, #e2ad52);
+  --pixel-fill: #9b36dc;
+  --pixel-fill-hover: #bd69ff;
+  --pixel-text: #fff;
   position: relative;
+  z-index: 9998;
   isolation: isolate;
   border: 0;
-  padding: 0.85rem 2rem;
-  background: var(--landing-gold);
-  color: #fff;
+  background: var(--pixel-frame);
+  color: var(--pixel-text);
   text-shadow: 2px 2px 0 #3b1459;
   box-shadow: none;
   clip-path: polygon(
@@ -895,14 +904,17 @@
     0 var(--pixel-notch),
     var(--pixel-notch) var(--pixel-notch)
   );
-  transition: transform 80ms steps(2), background-color 160ms ease;
+  transition: transform 80ms steps(2), background-color 160ms ease, color 160ms ease;
 }
-.landing-hero .landing-gold-button::before {
+.dz-btn::before,
+.landing-gold-button::before,
+.landing-demo-button::before,
+.landing-nav-access::before {
   content: "";
   position: absolute;
   inset: 4px;
   z-index: -1;
-  background: #9b36dc;
+  background: var(--pixel-fill);
   clip-path: polygon(
     var(--pixel-notch) 0,
     calc(100% - var(--pixel-notch)) 0,
@@ -919,16 +931,40 @@
   );
   transition: background-color 160ms ease;
 }
-.landing-hero .landing-gold-button:hover {
+.dz-btn:hover:not(:disabled),
+.landing-gold-button:hover,
+.landing-demo-button:hover,
+.landing-nav-access:hover {
+  background: var(--pixel-frame);
+  color: var(--pixel-text);
   transform: translateY(2px);
 }
-.landing-hero .landing-gold-button:hover::before {
-  background: #bd69ff;
+.dz-btn:hover:not(:disabled)::before,
+.landing-gold-button:hover::before,
+.landing-demo-button:hover::before,
+.landing-nav-access:hover::before {
+  background: var(--pixel-fill-hover);
 }
-.landing-demo-button { border-color: var(--landing-cyan); background: rgba(9, 6, 17, 0.75); color: var(--landing-cyan); }
-.landing-demo-button:hover { background: rgba(0, 229, 229, 0.12); color: white; }
-.landing-nav-access { min-height: 1.9rem; padding: 0.35rem 1.1rem; border-color: var(--landing-cyan); color: var(--landing-cyan); }
-.landing-nav-access:hover { background: rgba(0, 229, 229, 0.12); color: white; }
+.dz-btn-ghost {
+  --pixel-frame: var(--landing-cyan, #00e5e5);
+  --pixel-fill: rgba(9, 6, 17, 0.85);
+  --pixel-fill-hover: rgba(0, 229, 229, 0.18);
+  --pixel-text: var(--landing-cyan, #00e5e5);
+}
+.landing-demo-button {
+  --pixel-frame: var(--landing-cyan, #00e5e5);
+  --pixel-fill: rgba(9, 6, 17, 0.75);
+  --pixel-fill-hover: rgba(0, 229, 229, 0.18);
+  --pixel-text: var(--landing-cyan, #00e5e5);
+}
+.landing-nav-access {
+  min-height: 1.9rem;
+  padding: 0.35rem 1.1rem;
+  --pixel-frame: var(--landing-cyan, #00e5e5);
+  --pixel-fill: rgba(9, 6, 17, 0.75);
+  --pixel-fill-hover: rgba(0, 229, 229, 0.18);
+  --pixel-text: var(--landing-cyan, #00e5e5);
+}
 .landing-stats-wrap .landing-stat-card + .landing-stat-card { border-top: 1px solid rgba(193, 116, 255, 0.23); }
 .landing-module-card { background: linear-gradient(110deg, rgba(35, 19, 51, 0.94), rgba(20, 13, 31, 0.96)); }
 .landing-dashboard-frame { position: relative; display: grid; min-height: 330px; grid-template-columns: 112px minmax(0, 1fr); overflow: hidden; border: 2px solid var(--landing-gold); background: #180e24; box-shadow: 0 0 28px rgba(189, 105, 255, 0.2); }
