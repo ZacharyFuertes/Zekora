@@ -929,26 +929,72 @@
 }
 
 
-/* Three-piece dungeon backdrop: entrance, central wall, and CTA room. */
+/* Dungeon backdrop: each section owns one artwork plate plus depth planes driven by ParallaxSection. */
 .landing-sections { position: relative; }
 .landing-background-section {
   position: relative;
   isolation: isolate;
+  overflow: hidden;
   background-color: #0b0714;
-  background-position: center center;
-  background-repeat: no-repeat;
-  background-size: 100% 100%;
-}
-.landing-background-top {
-  background-image: linear-gradient(rgba(8, 5, 16, 0.08), rgba(8, 5, 16, 0.12)), url("/zekora-bg-01-top-entrance.png");
-}
-.landing-background-middle {
-  background-image: linear-gradient(rgba(8, 5, 16, 0.10), rgba(8, 5, 16, 0.14)), url("/zekora-bg-02-middle-wall.png");
-}
-.landing-background-bottom {
-  background-image: linear-gradient(rgba(8, 5, 16, 0.08), rgba(8, 5, 16, 0.16)), url("/zekora-bg-03-bottom-cta.png");
 }
 .landing-background-bottom > footer { background: transparent; }
+
+/* Depth planes sit behind the content. Each plane overhangs its section so its travel never exposes an edge.
+   --parallax-progress (0 to 1) is set by ParallaxSection. The artwork moves least (deepest), the haze
+   moves a little more, and the framing fog moves most (nearest). */
+.landing-parallax-section { --parallax-scale: 1; }
+.landing-parallax-layer {
+  position: absolute;
+  left: 0;
+  right: 0;
+  z-index: 0;
+  pointer-events: none;
+}
+.landing-parallax-art {
+  top: -7%;
+  bottom: -7%;
+  left: 10px;
+  right: 10px;
+  background-repeat: no-repeat;
+  background-position: center center;
+  background-size: 100% 100%;
+  transform: translate3d(0, calc((var(--parallax-progress, 0.5) - 0.5) * 10% * var(--parallax-scale, 1)), 0);
+}
+.landing-artwork-top {
+  background-image: linear-gradient(rgba(8, 5, 16, 0.08), rgba(8, 5, 16, 0.12)), url("/zekora-bg-01-top-entrance.png");
+}
+.landing-artwork-middle {
+  background-image: linear-gradient(rgba(8, 5, 16, 0.10), rgba(8, 5, 16, 0.14)), url("/zekora-bg-02-middle-wall.png");
+}
+.landing-artwork-bottom {
+  background-image: linear-gradient(rgba(8, 5, 16, 0.08), rgba(8, 5, 16, 0.16)), url("/zekora-bg-03-bottom-cta.png");
+}
+.landing-parallax-haze {
+  top: -5%;
+  bottom: -5%;
+  mix-blend-mode: screen;
+  background-image:
+    radial-gradient(ellipse 45% 30% at 15% 20%, rgba(255, 140, 60, 0.12), transparent 70%),
+    radial-gradient(ellipse 45% 30% at 85% 80%, rgba(255, 140, 60, 0.1), transparent 70%),
+    radial-gradient(ellipse 60% 45% at 50% 50%, rgba(189, 105, 255, 0.12), transparent 70%);
+  transform: translate3d(0, calc((var(--parallax-progress, 0.5) - 0.5) * 6% * var(--parallax-scale, 1)), 0);
+}
+.landing-parallax-framing {
+  top: -10%;
+  bottom: -10%;
+  background-image: linear-gradient(180deg, rgba(6, 3, 12, 0.5), transparent 24%, transparent 76%, rgba(6, 3, 12, 0.55));
+  transform: translate3d(0, calc((0.5 - var(--parallax-progress, 0.5)) * 16% * var(--parallax-scale, 1)), 0);
+}
+@media (min-width: 768px) and (max-width: 1023px) {
+  .landing-parallax-section { --parallax-scale: 0.6; }
+}
+@media (max-width: 767px) {
+  .landing-parallax-section { --parallax-scale: 0.35; }
+  .landing-parallax-art { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .landing-parallax-section { --parallax-scale: 0; }
+}
 
 
 /* Preserve the entrance artwork's native 2:1 proportions instead of stretching it. */
@@ -1107,26 +1153,6 @@
   font-family: var(--font-pixel), "Press Start 2P", monospace;
 }
 
-
-/* Fade and lift each background section into place as it enters view. */
-.landing-section-transition.dz-reveal {
-  transform: translateY(24px);
-  transition: opacity 760ms ease, transform 760ms cubic-bezier(0.2, 0.7, 0.2, 1);
-  will-change: opacity, transform;
-}
-.landing-section-transition.dz-reveal.is-visible {
-  opacity: 1;
-  transform: translateY(0);
-}
-@media (prefers-reduced-motion: reduce) {
-  .landing-section-transition.dz-reveal,
-  .landing-section-transition.dz-reveal.is-visible {
-    opacity: 1;
-    transform: none;
-    transition: none;
-    will-change: auto;
-  }
-}
 
 .landing-nav-brand { position: absolute; left: 50%; transform: translateX(-50%); }
 
