@@ -871,6 +871,34 @@
 }
 .landing-gold-button { background: linear-gradient(100deg, #9b36dc, #7926bb); color: white; box-shadow: 0 3px 0 #61307f; }
 .landing-gold-button:hover { background: #bd69ff; color: #fff; }
+.landing-hero .landing-gold-button {
+  border-width: 0;
+  padding: 0.75rem 1.75rem;
+  background: #9b36dc;
+  color: #fff;
+  text-shadow: 2px 2px 0 #3b1459;
+  box-shadow:
+    0 -4px 0 0 var(--landing-gold),
+    0 4px 0 0 var(--landing-gold),
+    -4px 0 0 0 var(--landing-gold),
+    4px 0 0 0 var(--landing-gold),
+    0 8px 0 0 #3b1459,
+    inset 0 4px 0 rgba(255, 255, 255, 0.25),
+    inset 0 -4px 0 rgba(0, 0, 0, 0.3);
+  transition: transform 80ms steps(2), box-shadow 80ms steps(2), background-color 160ms ease;
+}
+.landing-hero .landing-gold-button:hover {
+  background: #bd69ff;
+  transform: translateY(4px);
+  box-shadow:
+    0 -4px 0 0 var(--landing-gold),
+    0 4px 0 0 var(--landing-gold),
+    -4px 0 0 0 var(--landing-gold),
+    4px 0 0 0 var(--landing-gold),
+    0 4px 0 0 #3b1459,
+    inset 0 4px 0 rgba(255, 255, 255, 0.25),
+    inset 0 -4px 0 rgba(0, 0, 0, 0.3);
+}
 .landing-demo-button { border-color: var(--landing-cyan); background: rgba(9, 6, 17, 0.75); color: var(--landing-cyan); }
 .landing-demo-button:hover { background: rgba(0, 229, 229, 0.12); color: white; }
 .landing-nav-access { min-height: 1.9rem; padding: 0.35rem 1.1rem; border-color: var(--landing-cyan); color: var(--landing-cyan); }
