@@ -1050,20 +1050,22 @@
   background-size: 100% 100%;
   transform: translate3d(0, calc((var(--parallax-progress, 0.5) - 0.5) * 10% * var(--parallax-scale, 1)), 0);
 }
+/* Each plate dissolves into the neighbouring plate across a wide band at the seam. Masks are relative to the
+   artwork box, which overhangs its section by 7% on each side, so the section edges sit near 6% and 94%. */
 .landing-artwork-top {
   background-image: linear-gradient(rgba(8, 5, 16, 0.08), rgba(8, 5, 16, 0.12)), url("/zekora-bg-01-top-entrance.png");
+  -webkit-mask-image: linear-gradient(to bottom, #000 58%, transparent 96%);
+  mask-image: linear-gradient(to bottom, #000 58%, transparent 96%);
 }
-/* The middle wall fades out at its bottom edge and the CTA room fades in at its top edge. Both fade into the
-   shared section base color, so the two plates dissolve into each other without a hard seam. */
 .landing-artwork-middle {
   background-image: linear-gradient(rgba(8, 5, 16, 0.10), rgba(8, 5, 16, 0.14)), url("/zekora-bg-02-middle-wall.png");
-  -webkit-mask-image: linear-gradient(to bottom, #000 68%, transparent 94%);
-  mask-image: linear-gradient(to bottom, #000 68%, transparent 94%);
+  -webkit-mask-image: linear-gradient(to bottom, transparent 6%, #000 36%, #000 58%, transparent 96%);
+  mask-image: linear-gradient(to bottom, transparent 6%, #000 36%, #000 58%, transparent 96%);
 }
 .landing-artwork-bottom {
   background-image: linear-gradient(rgba(8, 5, 16, 0.08), rgba(8, 5, 16, 0.16)), url("/zekora-bg-03-bottom-cta.png");
-  -webkit-mask-image: linear-gradient(to bottom, transparent 6%, #000 28%);
-  mask-image: linear-gradient(to bottom, transparent 6%, #000 28%);
+  -webkit-mask-image: linear-gradient(to bottom, transparent 6%, #000 42%);
+  mask-image: linear-gradient(to bottom, transparent 6%, #000 42%);
 }
 .landing-parallax-haze {
   top: -5%;
