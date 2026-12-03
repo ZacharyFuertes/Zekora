@@ -872,32 +872,58 @@
 .landing-gold-button { background: linear-gradient(100deg, #9b36dc, #7926bb); color: white; box-shadow: 0 3px 0 #61307f; }
 .landing-gold-button:hover { background: #bd69ff; color: #fff; }
 .landing-hero .landing-gold-button {
-  border-width: 0;
-  padding: 0.75rem 1.75rem;
-  background: #9b36dc;
+  --pixel-notch: 4px;
+  position: relative;
+  isolation: isolate;
+  border: 0;
+  padding: 0.85rem 2rem;
+  background: var(--landing-gold);
   color: #fff;
   text-shadow: 2px 2px 0 #3b1459;
-  box-shadow:
-    0 -4px 0 0 var(--landing-gold),
-    0 4px 0 0 var(--landing-gold),
-    -4px 0 0 0 var(--landing-gold),
-    4px 0 0 0 var(--landing-gold),
-    0 8px 0 0 #3b1459,
-    inset 0 4px 0 rgba(255, 255, 255, 0.25),
-    inset 0 -4px 0 rgba(0, 0, 0, 0.3);
-  transition: transform 80ms steps(2), box-shadow 80ms steps(2), background-color 160ms ease;
+  box-shadow: none;
+  clip-path: polygon(
+    var(--pixel-notch) 0,
+    calc(100% - var(--pixel-notch)) 0,
+    calc(100% - var(--pixel-notch)) var(--pixel-notch),
+    100% var(--pixel-notch),
+    100% calc(100% - var(--pixel-notch)),
+    calc(100% - var(--pixel-notch)) calc(100% - var(--pixel-notch)),
+    calc(100% - var(--pixel-notch)) 100%,
+    var(--pixel-notch) 100%,
+    var(--pixel-notch) calc(100% - var(--pixel-notch)),
+    0 calc(100% - var(--pixel-notch)),
+    0 var(--pixel-notch),
+    var(--pixel-notch) var(--pixel-notch)
+  );
+  transition: transform 80ms steps(2), background-color 160ms ease;
+}
+.landing-hero .landing-gold-button::before {
+  content: "";
+  position: absolute;
+  inset: 4px;
+  z-index: -1;
+  background: #9b36dc;
+  clip-path: polygon(
+    var(--pixel-notch) 0,
+    calc(100% - var(--pixel-notch)) 0,
+    calc(100% - var(--pixel-notch)) var(--pixel-notch),
+    100% var(--pixel-notch),
+    100% calc(100% - var(--pixel-notch)),
+    calc(100% - var(--pixel-notch)) calc(100% - var(--pixel-notch)),
+    calc(100% - var(--pixel-notch)) 100%,
+    var(--pixel-notch) 100%,
+    var(--pixel-notch) calc(100% - var(--pixel-notch)),
+    0 calc(100% - var(--pixel-notch)),
+    0 var(--pixel-notch),
+    var(--pixel-notch) var(--pixel-notch)
+  );
+  transition: background-color 160ms ease;
 }
 .landing-hero .landing-gold-button:hover {
+  transform: translateY(2px);
+}
+.landing-hero .landing-gold-button:hover::before {
   background: #bd69ff;
-  transform: translateY(4px);
-  box-shadow:
-    0 -4px 0 0 var(--landing-gold),
-    0 4px 0 0 var(--landing-gold),
-    -4px 0 0 0 var(--landing-gold),
-    4px 0 0 0 var(--landing-gold),
-    0 4px 0 0 #3b1459,
-    inset 0 4px 0 rgba(255, 255, 255, 0.25),
-    inset 0 -4px 0 rgba(0, 0, 0, 0.3);
 }
 .landing-demo-button { border-color: var(--landing-cyan); background: rgba(9, 6, 17, 0.75); color: var(--landing-cyan); }
 .landing-demo-button:hover { background: rgba(0, 229, 229, 0.12); color: white; }
