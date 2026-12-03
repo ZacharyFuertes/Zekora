@@ -963,11 +963,17 @@
 .landing-artwork-top {
   background-image: linear-gradient(rgba(8, 5, 16, 0.08), rgba(8, 5, 16, 0.12)), url("/zekora-bg-01-top-entrance.png");
 }
+/* The middle wall fades out at its bottom edge and the CTA room fades in at its top edge. Both fade into the
+   shared section base color, so the two plates dissolve into each other without a hard seam. */
 .landing-artwork-middle {
   background-image: linear-gradient(rgba(8, 5, 16, 0.10), rgba(8, 5, 16, 0.14)), url("/zekora-bg-02-middle-wall.png");
+  -webkit-mask-image: linear-gradient(to bottom, #000 68%, transparent 94%);
+  mask-image: linear-gradient(to bottom, #000 68%, transparent 94%);
 }
 .landing-artwork-bottom {
   background-image: linear-gradient(rgba(8, 5, 16, 0.08), rgba(8, 5, 16, 0.16)), url("/zekora-bg-03-bottom-cta.png");
+  -webkit-mask-image: linear-gradient(to bottom, transparent 6%, #000 28%);
+  mask-image: linear-gradient(to bottom, transparent 6%, #000 28%);
 }
 .landing-parallax-haze {
   top: -5%;
